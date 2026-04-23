@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Offline Site Downloader",
+  "description": "Save the current page or mirror a same-origin site for offline browsing.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "pageCapture",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Offline Site Downloader",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}

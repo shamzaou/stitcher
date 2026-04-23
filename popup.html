@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Offline Site Downloader</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">Offline Site Downloader</p>
+        <h1>Save one page or mirror a site.</h1>
+      </header>
+
+      <section class="panel">
+        <button id="savePageButton" class="primary" type="button">Save current page</button>
+        <p class="hint">Uses Chromium page capture and saves an `.mhtml` archive.</p>
+      </section>
+
+      <section class="panel">
+        <label class="field">
+          <span>Start URL</span>
+          <input id="startUrl" type="url" placeholder="https://example.com/">
+        </label>
+
+        <div class="grid">
+          <label class="field">
+            <span>Max pages</span>
+            <input id="maxPages" type="number" min="1" max="1000" value="100">
+          </label>
+
+          <label class="field">
+            <span>Assets per page</span>
+            <input id="maxAssetsPerPage" type="number" min="1" max="250" value="50">
+          </label>
+        </div>
+
+        <button id="crawlButton" type="button">Mirror website</button>
+        <p class="hint">Crawls same-origin links and saves pages plus assets into a local folder.</p>
+      </section>
+
+      <section class="panel status-panel">
+        <div class="status-row">
+          <strong>Status</strong>
+          <button id="refreshButton" class="ghost" type="button">Refresh</button>
+        </div>
+        <div id="progressPanel" class="progress-panel" hidden>
+          <div class="progress-head">
+            <div>
+              <p id="progressLabel" class="progress-label">Idle</p>
+              <p id="progressMeta" class="progress-meta">No active crawl.</p>
+            </div>
+            <strong id="progressPercent" class="progress-percent">0%</strong>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-labelledby="progressLabel"
+          >
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+          <div class="progress-stats">
+            <div class="stat">
+              <span class="stat-label">Pages</span>
+              <strong id="progressPages">0 / 0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Assets</span>
+              <strong id="progressAssets">0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Queue</span>
+              <strong id="progressQueue">0</strong>
+            </div>
+          </div>
+        </div>
+        <pre id="statusText">No jobs yet.</pre>
+      </section>
+
+      <footer class="footer">
+        <a href="options.html" target="_blank" rel="noreferrer">Limits and notes</a>
+      </footer>
+    </main>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
